@@ -1,0 +1,381 @@
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+    <link rel="stylesheet" href="assets/style.css">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <title>Automated Bottle Filling and Conveyor System | Jacob Crihfield</title>
+    <meta name="description"
+        content="Sequential PLC control logic and FactoryTalk View HMI screens for a bottle filling line with conveyor transport, photoelectric detection, timed dispensing, and manual and automatic modes.">
+    <meta property="og:title" content="Automated Bottle Filling and Conveyor System | Jacob Crihfield">
+    <meta property="og:description"
+        content="Sequential PLC control logic and FactoryTalk View HMI screens for a bottle filling line with conveyor transport, photoelectric detection, timed dispensing, and manual and automatic modes.">
+</head>
+
+<body>
+    <a href="#main-content"
+        class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-paper focus:p-4">Skip to content</a>
+    <header class="sticky top-0 z-40 border-b border-ink/80 bg-paper/90 backdrop-blur-sm">
+        <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-4"><a
+                class="group flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4"
+                href="index.html"><span aria-hidden="true"
+                    class="grid size-9 place-items-center bg-ink font-mono text-xs font-medium tracking-wider text-paper transition-colors group-hover:bg-signal-deep">JC</span><span
+                    class="leading-tight"><span class="block font-display text-[0.95rem] font-bold tracking-tight">Jacob
+                        Crihfield</span><span class="label-tech block !text-[0.6rem]">Robotics &amp; Mechatronics
+                        Engineer</span></span></a>
+            <nav aria-label="Main navigation" class="flex items-center gap-1"><a
+                    class="flex items-baseline gap-1.5 px-3 py-2 font-mono text-xs uppercase tracking-[0.12em] text-ink transition-colors hover:bg-paper-deep focus-visible:outline-2 focus-visible:outline-offset-2 bg-ink !text-paper"
+                    href="projects.html" aria-current="page"><span aria-hidden="true"
+                        class="text-[0.6rem] opacity-60">01</span>Projects</a><a
+                    class="flex items-baseline gap-1.5 px-3 py-2 font-mono text-xs uppercase tracking-[0.12em] text-ink transition-colors hover:bg-paper-deep focus-visible:outline-2 focus-visible:outline-offset-2"
+                    href="about.html"><span aria-hidden="true" class="text-[0.6rem] opacity-60">02</span>About</a><a
+                    class="flex items-baseline gap-1.5 px-3 py-2 font-mono text-xs uppercase tracking-[0.12em] text-ink transition-colors hover:bg-paper-deep focus-visible:outline-2 focus-visible:outline-offset-2"
+                    href="contact.html"><span aria-hidden="true" class="text-[0.6rem] opacity-60">03</span>Contact</a></nav>
+        </div>
+    </header>
+    <main id="main-content" tabindex="-1" class="outline-none">
+        <article class="mx-auto max-w-6xl px-5 pt-10 sm:pt-14"><a
+                class="label-tech mb-10 inline-flex items-center gap-2 hover:text-ink active" href="projects.html"
+                aria-current="page"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true">
+                    <path d="m12 19-7-7 7-7"></path>
+                    <path d="M19 12H5"></path>
+                </svg>All projects</a>
+            <header class="mb-10 grid gap-8 lg:grid-cols-12 lg:items-end">
+                <div class="lg:col-span-8">
+                    <div class="mb-5 flex flex-wrap items-center gap-x-5 gap-y-2"><span
+                            class="font-mono text-sm font-medium text-signal">04 / 04</span><span
+                            class="inline-flex items-center gap-2 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink"><span
+                                aria-hidden="true"
+                                class="size-2 rounded-full bg-signal shadow-[0_0_0_3px_color-mix(in_oklch,var(--signal)_22%,transparent)]"></span>Controls
+                            Development Project</span></div>
+                    <h1 class="display-wide rise text-4xl leading-[0.95] font-extrabold sm:text-6xl">Automated Bottle
+                        Filling and Conveyor System</h1>
+                    <p class="label-tech mt-5">Industrial Automation · PLC Programming · HMI Development</p>
+                </div>
+                <p class="text-lg leading-relaxed text-ink-soft lg:col-span-4">Sequential PLC control logic and
+                    FactoryTalk View HMI screens for a bottle filling line with conveyor transport, photoelectric
+                    detection, timed dispensing, and manual and automatic modes.</p>
+            </header>
+            <figure class="sheet mb-6">
+                <div class="flex items-center justify-between border-b border-ink/80 px-4 py-2"><span
+                        class="label-tech">JC-IA-004</span><span class="label-tech">Schematic · not to scale</span>
+                </div>
+                <div class="p-4 sm:p-8"><svg viewBox="0 0 520 300" class="mx-auto h-auto w-full max-w-4xl" role="img"
+                        aria-label="Bottle filling line: bottles travel on a motor-driven conveyor past a photoelectric sensor to a timed fill valve, coordinated by an Allen-Bradley CompactLogix PLC and a FactoryTalk View HMI.">
+                        <defs>
+                            <marker id="arrow-_r_s_" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6"
+                                markerHeight="6" orient="auto-start-reverse">
+                                <path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"></path>
+                            </marker>
+                        </defs>
+                        <rect x="196" y="22" width="68" height="40" fill="var(--card)" stroke="var(--ink)"
+                            stroke-width="1.4"></rect><text x="230" y="46" text-anchor="middle" fill="var(--ink)"
+                            font-family="var(--font-tech)" font-size="9" letter-spacing="0.08em">TANK</text>
+                        <line x1="230" y1="62" x2="230" y2="124" stroke="var(--ink)" stroke-width="2.4"></line>
+                        <polygon points="222,80 238,80 222,104 238,104" fill="var(--card)" stroke="var(--ink)"
+                            stroke-width="1.4"></polygon>
+                        <line x1="230" y1="92" x2="250" y2="92" stroke="var(--ink)"></line>
+                        <rect x="250" y="86" width="12" height="12" fill="var(--ink)"></rect><text x="214" y="90"
+                            text-anchor="end" fill="var(--ink)" font-family="var(--font-tech)" font-size="9"
+                            letter-spacing="0.08em">FILL VALVE</text><text x="214" y="101" text-anchor="end"
+                            fill="var(--ink-soft)" font-family="var(--font-tech)" font-size="9"
+                            letter-spacing="0.08em">TON TIMER</text>
+                        <polygon points="224,124 236,124 232,132 228,132" fill="var(--ink)"></polygon>
+                        <line x1="230" y1="134" x2="230" y2="150" stroke="var(--signal)" stroke-width="2"
+                            stroke-dasharray="3 3"></line>
+                        <g>
+                            <path d="M56 218 L56 168 Q56 156 64 150 L64 136 L76 136 L76 150 Q84 156 84 168 L84 218 Z"
+                                fill="var(--card)" stroke="var(--ink)" stroke-width="1.4"></path>
+                        </g>
+                        <g>
+                            <path
+                                d="M136 218 L136 168 Q136 156 144 150 L144 136 L156 136 L156 150 Q164 156 164 168 L164 218 Z"
+                                fill="var(--card)" stroke="var(--ink)" stroke-width="1.4"></path>
+                        </g>
+                        <g>
+                            <path
+                                d="M216 218 L216 168 Q216 156 224 150 L224 136 L236 136 L236 150 Q244 156 244 168 L244 218 Z"
+                                fill="var(--card)" stroke="var(--ink)" stroke-width="1.4"></path>
+                            <rect x="217" y="184" width="26" height="33.3" fill="var(--signal)" opacity="0.55"></rect>
+                        </g>
+                        <g>
+                            <path
+                                d="M296 218 L296 168 Q296 156 304 150 L304 136 L316 136 L316 150 Q324 156 324 168 L324 218 Z"
+                                fill="var(--card)" stroke="var(--ink)" stroke-width="1.4"></path>
+                            <rect x="297" y="148" width="26" height="69.3" fill="var(--signal)" opacity="0.55"></rect>
+                        </g>
+                        <g>
+                            <path
+                                d="M376 218 L376 168 Q376 156 384 150 L384 136 L396 136 L396 150 Q404 156 404 168 L404 218 Z"
+                                fill="var(--card)" stroke="var(--ink)" stroke-width="1.4"></path>
+                            <rect x="377" y="148" width="26" height="69.3" fill="var(--signal)" opacity="0.55"></rect>
+                        </g>
+                        <rect x="180" y="172" width="14" height="14" fill="var(--ink)"></rect>
+                        <rect x="266" y="172" width="14" height="14" fill="none" stroke="var(--ink)"></rect>
+                        <line x1="194" y1="179" x2="266" y2="179" stroke="var(--signal)" stroke-width="1.4"
+                            stroke-dasharray="5 3"></line><text x="150" y="124" text-anchor="start"
+                            fill="var(--ink-soft)" font-family="var(--font-tech)" font-size="9"
+                            letter-spacing="0.08em">PE-01</text>
+                        <path d="M160 128 L184 168" stroke="var(--ink-soft)" fill="none"></path>
+                        <rect x="24" y="220" width="470" height="18" rx="9" fill="none" stroke="var(--ink)"
+                            stroke-width="1.6"></rect>
+                        <circle cx="33" cy="229" r="6" fill="var(--card)" stroke="var(--ink)"></circle>
+                        <circle cx="485" cy="229" r="6" fill="var(--card)" stroke="var(--ink)"></circle>
+                        <line x1="50" y1="222" x2="56" y2="236" stroke="var(--ink-soft)" stroke-width="0.6"></line>
+                        <line x1="70" y1="222" x2="76" y2="236" stroke="var(--ink-soft)" stroke-width="0.6"></line>
+                        <line x1="90" y1="222" x2="96" y2="236" stroke="var(--ink-soft)" stroke-width="0.6"></line>
+                        <line x1="110" y1="222" x2="116" y2="236" stroke="var(--ink-soft)" stroke-width="0.6"></line>
+                        <line x1="130" y1="222" x2="136" y2="236" stroke="var(--ink-soft)" stroke-width="0.6"></line>
+                        <line x1="150" y1="222" x2="156" y2="236" stroke="var(--ink-soft)" stroke-width="0.6"></line>
+                        <line x1="170" y1="222" x2="176" y2="236" stroke="var(--ink-soft)" stroke-width="0.6"></line>
+                        <line x1="190" y1="222" x2="196" y2="236" stroke="var(--ink-soft)" stroke-width="0.6"></line>
+                        <line x1="210" y1="222" x2="216" y2="236" stroke="var(--ink-soft)" stroke-width="0.6"></line>
+                        <line x1="230" y1="222" x2="236" y2="236" stroke="var(--ink-soft)" stroke-width="0.6"></line>
+                        <line x1="250" y1="222" x2="256" y2="236" stroke="var(--ink-soft)" stroke-width="0.6"></line>
+                        <line x1="270" y1="222" x2="276" y2="236" stroke="var(--ink-soft)" stroke-width="0.6"></line>
+                        <line x1="290" y1="222" x2="296" y2="236" stroke="var(--ink-soft)" stroke-width="0.6"></line>
+                        <line x1="310" y1="222" x2="316" y2="236" stroke="var(--ink-soft)" stroke-width="0.6"></line>
+                        <line x1="330" y1="222" x2="336" y2="236" stroke="var(--ink-soft)" stroke-width="0.6"></line>
+                        <line x1="350" y1="222" x2="356" y2="236" stroke="var(--ink-soft)" stroke-width="0.6"></line>
+                        <line x1="370" y1="222" x2="376" y2="236" stroke="var(--ink-soft)" stroke-width="0.6"></line>
+                        <line x1="390" y1="222" x2="396" y2="236" stroke="var(--ink-soft)" stroke-width="0.6"></line>
+                        <line x1="410" y1="222" x2="416" y2="236" stroke="var(--ink-soft)" stroke-width="0.6"></line>
+                        <line x1="430" y1="222" x2="436" y2="236" stroke="var(--ink-soft)" stroke-width="0.6"></line>
+                        <line x1="450" y1="222" x2="456" y2="236" stroke="var(--ink-soft)" stroke-width="0.6"></line>
+                        <line x1="470" y1="222" x2="476" y2="236" stroke="var(--ink-soft)" stroke-width="0.6"></line>
+                        <circle cx="485" cy="262" r="14" fill="var(--card)" stroke="var(--ink)" stroke-width="1.4">
+                        </circle><text x="485" y="266" text-anchor="middle" fill="var(--ink)"
+                            font-family="var(--font-tech)" font-size="11" letter-spacing="0.08em">M</text>
+                        <line x1="485" y1="235" x2="485" y2="248" stroke="var(--ink)"></line><text x="24" y="262"
+                            text-anchor="start" fill="var(--ink)" font-family="var(--font-tech)" font-size="9"
+                            letter-spacing="0.08em">CONVEYOR</text>
+                        <line x1="24" y1="276" x2="140" y2="276" stroke="var(--ink)" marker-end="url(#arrow-_r_s_)">
+                        </line><text x="24" y="292" text-anchor="start" fill="var(--ink-soft)"
+                            font-family="var(--font-tech)" font-size="9" letter-spacing="0.08em">FLOW</text>
+                        <g>
+                            <rect x="352" y="18" width="142" height="38" fill="var(--ink)" stroke="var(--ink)"
+                                stroke-width="1.2"></rect><text x="423" y="35" text-anchor="middle" fill="var(--paper)"
+                                font-family="var(--font-tech)" font-size="10" font-weight="500"
+                                letter-spacing="0.08em">COMPACTLOGIX</text><text x="423" y="47" text-anchor="middle"
+                                fill="var(--signal)" font-family="var(--font-tech)" font-size="8"
+                                letter-spacing="0.08em">LADDER · STUDIO 5000</text>
+                        </g>
+                        <g>
+                            <rect x="352" y="72" width="142" height="34" fill="var(--card)" stroke="var(--ink)"
+                                stroke-width="1.2"></rect><text x="423" y="87" text-anchor="middle" fill="var(--ink)"
+                                font-family="var(--font-tech)" font-size="10" font-weight="500"
+                                letter-spacing="0.08em">FACTORYTALK HMI</text><text x="423" y="99" text-anchor="middle"
+                                fill="var(--ink-soft)" font-family="var(--font-tech)" font-size="8"
+                                letter-spacing="0.08em">MANUAL / AUTO</text>
+                        </g>
+                        <line x1="423" y1="56" x2="423" y2="72" stroke="var(--ink)"></line>
+                        <path d="M352 37 L284 37 L284 92 L262 92" stroke="var(--ink-soft)" stroke-dasharray="3 3"
+                            fill="none"></path>
+                        <path d="M352 48 L290 48 L290 179 L280 179" stroke="var(--ink-soft)" stroke-dasharray="3 3"
+                            fill="none"></path>
+                        <path d="M494 40 L508 40 L508 262 L503 262" stroke="var(--ink-soft)" stroke-dasharray="3 3"
+                            fill="none"></path>
+                    </svg></div>
+            </figure>
+            <div class="mb-16">
+                <dl class="grid grid-cols-2 border-t border-l border-ink/70 sm:grid-cols-4">
+                    <div class="border-r border-b border-ink/70 bg-card px-3 py-2.5">
+                        <dt class="label-tech !text-[0.6rem]">PLC</dt>
+                        <dd class="mt-0.5 font-mono text-sm font-medium text-ink">CompactLogix</dd>
+                    </div>
+                    <div class="border-r border-b border-ink/70 bg-card px-3 py-2.5">
+                        <dt class="label-tech !text-[0.6rem]">Logic</dt>
+                        <dd class="mt-0.5 font-mono text-sm font-medium text-ink">Ladder</dd>
+                    </div>
+                    <div class="border-r border-b border-ink/70 bg-card px-3 py-2.5">
+                        <dt class="label-tech !text-[0.6rem]">HMI</dt>
+                        <dd class="mt-0.5 font-mono text-sm font-medium text-ink">FactoryTalk</dd>
+                    </div>
+                    <div class="border-r border-b border-ink/70 bg-card px-3 py-2.5">
+                        <dt class="label-tech !text-[0.6rem]">Modes</dt>
+                        <dd class="mt-0.5 font-mono text-sm font-medium text-ink">Manual / Auto</dd>
+                    </div>
+                </dl>
+            </div>
+            <div class="grid gap-12 lg:grid-cols-12">
+                <div class="prose spec-prose max-w-none lg:col-span-8">
+                    <h2>Overview</h2>
+                    <p>Developed industrial control logic for an automated bottle filling system incorporating conveyor
+                        transportation, product detection, timed dispensing, and operator-controlled production
+                        sequences.</p>
+                    <p>The project focused on coordinating mechanical equipment, discrete sensors, and programmable
+                        logic controllers through an integrated operator interface.</p>
+                    <h2>Engineering contributions</h2>
+                    <ul>
+                        <li>Developed sequential machine control using Allen-Bradley CompactLogix.</li>
+                        <li>Implemented photoelectric sensor logic for bottle detection and positioning.</li>
+                        <li>Programmed timer-based filling and conveyor sequences.</li>
+                        <li>Developed manual and automatic operating modes.</li>
+                        <li>Created FactoryTalk View HMI screens for equipment operation.</li>
+                        <li>Implemented configurable production recipes and operating parameters.</li>
+                        <li>Conducted functional testing and sequence troubleshooting.</li>
+                    </ul>
+                    <h2>Control architecture</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Subsystem</th>
+                                <th>Implementation</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>PLC</td>
+                                <td>Allen-Bradley CompactLogix</td>
+                            </tr>
+                            <tr>
+                                <td>Development Environment</td>
+                                <td>Studio 5000</td>
+                            </tr>
+                            <tr>
+                                <td>HMI</td>
+                                <td>FactoryTalk View</td>
+                            </tr>
+                            <tr>
+                                <td>Programming Language</td>
+                                <td>Ladder Logic</td>
+                            </tr>
+                            <tr>
+                                <td>Product Detection</td>
+                                <td>Photoelectric Sensors</td>
+                            </tr>
+                            <tr>
+                                <td>Timing Instructions</td>
+                                <td>TON / RTO</td>
+                            </tr>
+                            <tr>
+                                <td>Operating Modes</td>
+                                <td>Manual / Automatic</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <aside class="lg:col-span-4">
+                    <div class="space-y-6 lg:sticky lg:top-28">
+                        <dl class="sheet divide-y divide-ink/20 text-sm">
+                            <div class="px-5 py-3">
+                                <dt class="label-tech">Drawing no.</dt>
+                                <dd class="mt-1 font-mono">JC-IA-004</dd>
+                            </div>
+                            <div class="px-5 py-3">
+                                <dt class="label-tech">Status</dt>
+                                <dd class="mt-1 font-medium">Controls Development Project</dd>
+                            </div>
+                            <div class="px-5 py-3">
+                                <dt class="label-tech">Engineer</dt>
+                                <dd class="mt-1 font-medium">Jacob Crihfield</dd>
+                            </div>
+                            <div class="px-5 py-4">
+                                <dt class="label-tech mb-2">Technologies</dt>
+                                <dd>
+                                    <ul class="flex flex-wrap gap-1.5">
+                                        <li class="chip">Studio 5000</li>
+                                        <li class="chip">CompactLogix</li>
+                                        <li class="chip">FactoryTalk View</li>
+                                        <li class="chip">Ladder Logic</li>
+                                        <li class="chip">Industrial Sensors</li>
+                                        <li class="chip">Sequential Control</li>
+                                    </ul>
+                                </dd>
+                            </div>
+                        </dl>
+                    </div>
+                </aside>
+            </div>
+            <nav aria-label="More projects" class="mt-20 grid border-t border-l border-ink/80 sm:grid-cols-2"><a
+                    class="group border-r border-b border-ink/80 bg-card/70 p-6 transition-colors hover:bg-card"
+                    href="gesture_CAD_nav.html"><span class="label-tech mb-2 flex items-center gap-2"><svg
+                            xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-arrow-left" aria-hidden="true">
+                            <path d="m12 19-7-7 7-7"></path>
+                            <path d="M19 12H5"></path>
+                        </svg>Previous</span><span
+                        class="text-lg font-bold group-hover:text-signal-deep">Gesture-Controlled CAD
+                        Navigation</span></a><a
+                    class="group border-r border-b border-ink/80 bg-card/70 p-6 text-right transition-colors hover:bg-card"
+                    href="multistage_gearbox.html"><span
+                        class="label-tech mb-2 flex items-center justify-end gap-2">Next<svg
+                            xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-arrow-right" aria-hidden="true">
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                        </svg></span><span class="text-lg font-bold group-hover:text-signal-deep">Two-Stage Helical Gear
+                        Reducer</span></a></nav>
+        </article>
+        <section aria-labelledby="contact-band" class="mx-auto mt-28 max-w-6xl px-5">
+            <div class="sheet grid gap-8 p-8 sm:p-12 lg:grid-cols-[1.5fr_1fr] lg:items-end">
+                <div>
+                    <p class="label-tech mb-4">Open to opportunities</p>
+                    <h2 id="contact-band" class="display-wide mb-4 text-3xl font-bold leading-tight sm:text-4xl">
+                        Robotics, mechanical design, industrial automation, and electromechanical product development.
+                    </h2>
+                    <p class="max-w-xl text-ink-soft">I’m also open to discussing collaborative engineering projects and
+                        technical challenges.</p>
+                </div>
+                <div class="flex flex-col gap-3"><a class="btn-primary justify-between" href="contact.html">Send a
+                        message<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true">
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                        </svg></a><a href="mailto:jacob.crihfield@outlook.com" class="btn-ghost justify-between"><span
+                            class="truncate normal-case tracking-normal">jacob.crihfield@outlook.com</span><svg
+                            xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-mail shrink-0" aria-hidden="true">
+                            <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path>
+                            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                        </svg></a><a href="https://www.linkedin.com/in/jcrihfield00" target="_blank" rel="noreferrer"
+                        class="btn-ghost justify-between">LinkedIn<svg xmlns="http://www.w3.org/2000/svg" width="14"
+                            height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right"
+                            aria-hidden="true">
+                            <path d="M7 7h10v10"></path>
+                            <path d="M7 17 17 7"></path>
+                        </svg></a></div>
+            </div>
+        </section>
+    </main>
+    <footer class="mt-24 border-t border-ink/80 bg-ink text-paper">
+        <div class="mx-auto grid max-w-6xl gap-8 px-5 py-10 sm:grid-cols-[1.4fr_1fr_1fr]">
+            <div>
+                <p class="display-wide text-xl font-bold">Jacob Crihfield</p>
+                <p class="mt-1 font-mono text-xs uppercase tracking-[0.14em] text-paper/60">Robotics &amp; Mechatronics
+                    Engineer · Austin, Texas</p>
+            </div>
+            <div class="space-y-1 font-mono text-sm">
+                <p class="text-[0.65rem] uppercase tracking-[0.16em] text-paper/50">Direct</p><a
+                    href="mailto:jacob.crihfield@outlook.com"
+                    class="block break-all hover:text-signal">jacob.crihfield@outlook.com</a><a
+                    href="https://www.linkedin.com/in/jcrihfield00" target="_blank" rel="noreferrer"
+                    class="block hover:text-signal">linkedin.com/in/jcrihfield00</a>
+            </div>
+            <div class="space-y-1 font-mono text-sm">
+                <p class="text-[0.65rem] uppercase tracking-[0.16em] text-paper/50">Index</p><a
+                    class="block hover:text-signal active" href="projects.html"
+                    aria-current="page">Projects</a><a class="block hover:text-signal" href="about.html">About &amp;
+                    expertise</a><a class="block hover:text-signal" href="contact.html">Contact</a>
+            </div>
+        </div>
+        <div class="border-t border-paper/15">
+            <p class="mx-auto max-w-6xl px-5 py-4 font-mono text-[0.65rem] uppercase tracking-[0.16em] text-paper/45">
+                Sheet 1 of 1 · Drawn by J. Crihfield · Austin, TX</p>
+        </div>
+    </footer>
+</body>
+
+</html>
